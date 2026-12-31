@@ -1,34 +1,21 @@
-name: Build tweak
-
-on:
-  push:
-  workflow_dispatch:
-
+name: Build deb
+on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: macos-15
-    env:
-      THEOS: ${{ github.workspace }}/../theos
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install dependencies
-        run: brew install make ldid dpkg xz
-
-      - name: Install roothide Theos and SDK
+      - name: Install roothide Theos
         run: |
-          git clone --recursive --depth=1 https://github.com/roothide/theos.git "$THEOS"
-          git clone --depth=1 https://github.com/theos/sdks.git /tmp/sdks
-          mkdir -p "$THEOS/sdks"
-          cp -R /tmp/sdks/iPhoneOS16.5.sdk "$THEOS/sdks/"
-
+          brew install ldid make
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/roothide/theos/master/bin/install-theos)"
       - name: Build
+        env:
+          THEOS: /Users/runner/theos
         run: |
           export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
           make clean package FINALPACKAGE=1
-
       - uses: actions/upload-artifact@v4
         with:
-          name: YTMHQArt-roothide
+          name: AMCoverArt-roothide
           path: packages/*.deb
-          if-no-files-found: error
