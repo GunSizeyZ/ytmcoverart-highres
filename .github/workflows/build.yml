@@ -1,0 +1,34 @@
+name: Build tweak
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    env:
+      THEOS: ${{ github.workspace }}/../theos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: brew install make ldid dpkg xz
+
+      - name: Install roothide Theos and SDK
+        run: |
+          git clone --recursive --depth=1 https://github.com/roothide/theos.git "$THEOS"
+          git clone --depth=1 https://github.com/theos/sdks.git /tmp/sdks
+          mkdir -p "$THEOS/sdks"
+          cp -R /tmp/sdks/iPhoneOS16.5.sdk "$THEOS/sdks/"
+
+      - name: Build
+        run: |
+          export PATH="$(brew --prefix make)/libexec/gnubin:$PATH"
+          make clean package FINALPACKAGE=1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YTMHQArt-roothide
+          path: packages/*.deb
+          if-no-files-found: error
