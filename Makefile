@@ -5,9 +5,10 @@ INSTALL_TARGET_PROCESSES = YouTubeMusic
 
 include $(THEOS)/makefiles/common.mk
 
-TWEAK_NAME = AMCoverArt
-AMCoverArt_FILES = Tweak.x AMMatcher.m AMArtworkStore.m
+TWEAK_NAME = YTMHQArt
+AMCoverArt_FILES = Tweak.x AMMatcher.m AMArtworkStore.m AMLog.m
 AMCoverArt_CFLAGS = -fobjc-arc
-AMCoverArt_FRAMEWORKS = UIKit Foundation ImageIO QuartzCore
+AMCoverArt_FRAMEWORKS = UIKit Foundation ImageIO QuartzCore MediaPlayer
 
 include $(THEOS_MAKE_PATH)/tweak.mk
+

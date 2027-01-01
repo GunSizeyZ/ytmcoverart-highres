@@ -2,8 +2,10 @@
 
 @interface AMArtworkStore : NSObject
 + (instancetype)shared;
-// Call on the main thread. The completion runs on the main thread; image is nil when there is no safe match.
-// A newer call cancels the previous one, whose completion is then never run.
-- (void)artworkForTitle:(NSString *)title artist:(NSString *)artist duration:(double)duration
-              pixelSize:(NSInteger)pixels completion:(void (^)(UIImage *image))completion;
+// Main thread. The Apple Music image learned for this original cover, sized like it, or nil.
+- (UIImage *)replacementFor:(UIImage *)original;
+// Main thread. Finds the Apple Music edition that looks like the original and remembers the pair.
+// Returns NO if it could not start or an earlier attempt is still fresh.
+- (BOOL)learn:(UIImage *)original title:(NSString *)title artist:(NSString *)artist duration:(double)duration
+    albumName:(NSString *)albumName isAlbum:(BOOL)isAlbum pixels:(NSInteger)pixels completion:(void (^)(BOOL found))completion;
 @end

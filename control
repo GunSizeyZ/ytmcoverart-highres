@@ -1,9 +1,9 @@
 Package: com.kyokusukiii.ytmhqart
 Name: YTM HQ Art
-Version: 0.1.0
+Version: 1.2.2
 Architecture: iphoneos-arm64e
 Description: High-resolution Apple Music cover art in the YouTube Music player
 Maintainer: kyokusukiii
 Author: kyokusukiii
 Section: Tweaks
-Depends: mobilesubstrate (>= 0.9.5000)
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader
