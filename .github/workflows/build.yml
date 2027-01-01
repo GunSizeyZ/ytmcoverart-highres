@@ -17,5 +17,5 @@ jobs:
           make clean package FINALPACKAGE=1
       - uses: actions/upload-artifact@v4
         with:
-          name: AMCoverArt-roothide
+          name: YTMHQArt-roothide
           path: packages/*.deb
